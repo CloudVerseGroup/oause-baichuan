@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7ed"><title>百川｜通用数据集成</title>
+<style>
+:root{--ink:#192c29;--paper:#f7f7ed;--accent:#195e52;color:var(--ink);font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}.journey{height:440vh;height:440svh}.viewport{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background-image:radial-gradient(#293c3012 .65px,transparent .8px);background-size:6px 6px}.mast,.bottom{margin:0 auto;width:min(92%,1530px);display:flex;align-items:center;justify-content:space-between}.mast{height:64px;border-bottom:1px solid #adb8a8}.brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:850}.brand i{background:var(--accent);color:var(--paper);border-radius:50% 46% 50% 42%;font:800 22px/30px serif;text-align:center;width:30px}.mast small{font-size:13px}.frame{width:min(92%,1530px);margin:auto;display:grid;grid-template-columns: minmax(210px,.83fr) minmax(0,1.65fr);align-items:center;gap:3.5%;min-height:0}.chapter{font-size:14px;margin:0 0 22px;color:#496458}.intro h1{font-size:clamp(38px,4.8vw,80px);line-height:1.14;letter-spacing:-.055em;margin:0 0 20px}.lead{font-size:clamp(15px,1.35vw,20px);line-height:1.75;max-width:23em;margin:0}.current{margin-top:clamp(30px,7vh,88px);border-left:4px solid var(--accent);padding-left:16px;min-height:7.6em}.step-count{color:var(--accent);font:700 14px/1.6 'IBM Plex Mono',monospace}.current h2{font-size:clamp(22px,2.15vw,34px);line-height:1.3;margin:3px 0 7px}.current p{margin:0;font-size:clamp(14px,1.15vw,18px);line-height:1.65;max-width:25em}.map{width:100%;max-height:70vh;display:block;overflow:visible}.track,.completed{fill:none;stroke-linecap:round;stroke-linejoin:round}.track{stroke:#c4cfc1;stroke-width:9}.completed{stroke:var(--accent);stroke-width:6}.stop{color:#5a6a5d}.stop .dot{fill:var(--paper);stroke:currentColor;stroke-width:3}.stop .sign{fill:#fffef5;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.stop text{font-size:18px;fill:currentColor;font-weight:650}.stop.visited{color:var(--accent)}.stop.active{color:var(--ink)}.stop.active .sign{fill:#dbeaac;stroke-width:4}.bottom{border-top:1px solid #adb8a8;min-height:61px;gap:14px}.bottom small,.bottom button{font:inherit;font-size:13px}.bottom button{cursor:pointer;background:none;border:0;color:var(--accent);padding:8px}.bottom button:focus-visible{outline:2px solid var(--accent)}.dots{display:flex;gap:4px;align-items:center}.dots b{display:block;border-radius:2px;height:5px;width:clamp(13px,2vw,32px);background:#c2ccbd}.dots .on{background:var(--accent)}#replay[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){.mast{height:48px}.frame{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px}.chapter{margin-bottom:5px;font-size:12px}.intro h1{font-size:clamp(31px,8vw,44px);margin:0 0 7px}.intro h1 br{display:none}.lead{font-size:14px;line-height:1.5;max-width:34em}.intro{display:contents}.heading{order:0}.map{order:1;max-height:37svh}.current{order:2;margin:0;min-height:6.2em}.current h2{font-size:23px}.current p{max-width:none}.bottom{min-height:43px}.stop text{font-size:22px}}
+@media(max-height:510px){.mast{height:35px}.bottom{min-height:31px}.frame{display:grid;grid-template-columns:.9fr 1.2fr;gap:16px}.intro{display:block}.intro h1{font-size:28px}.lead{font-size:13px}.current{margin-top:12px;min-height:0}.chapter{margin:0}.current p{font-size:12px}.map{max-height:72svh}}
+.intro{grid-column:1;grid-row:1 / 3}.map{grid-column:2;grid-row:1;max-height:51svh}.evidence{grid-column:2;grid-row:2;align-self:start;width:min(94%,540px);justify-self:center;border-top:2px solid var(--accent);background:#fffef6;padding:9px 16px 13px}.evidence header,.evidence dl{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.evidence header{font-size:14px}.evidence small{color:#526154;font-size:12px}.evidence dl{margin:8px 0 0}.evidence dl>div{flex:1}.evidence dl>div+div{border-left:1px dashed #adb8a8;padding-left:16px}.evidence dt{font-size:13px;color:#46594d}.evidence dd{font-size:clamp(20px,2.15vw,32px);font-weight:800;line-height:1.2;margin:3px 0 0;font-variant-numeric:tabular-nums}.frame{row-gap:0}
+@media(max-width:720px) and (min-height:511px){.frame{gap:10px}.map{max-height:30svh}.evidence{order:2;width:100%}.current{order:3;min-height:6em}.evidence dd{font-size:21px}}
+@media(max-height:575px){.map{max-height:38svh}.evidence{padding:4px 9px}.evidence dl{margin-top:3px}.evidence dd{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.scale-chapter { height:800vh; height:800svh; background:#102721; color:#f7f7ed; }
+.scale-screen { position:sticky; top:0; height:100vh; height:100svh; display:grid; grid-template-rows:1fr auto; }
+.scale-layout,.scale-foot { width:min(92%,1530px); margin:auto; }
+.scale-layout { display:grid; grid-template-columns:minmax(210px,.83fr) minmax(0,1.65fr); gap:3.5%; align-items:center; }
+.scale-kicker { font-size:14px; color:#bed4c9; margin:0 0 20px; }
+.scale-copy h2 { font-size:clamp(36px,4.4vw,72px); line-height:1.15; letter-spacing:-.05em; margin:0; }
+.scale-intro { max-width:23em; line-height:1.75; margin:18px 0; }
+.scale-total { margin:clamp(18px,4vh,48px) 0 0; font-size:22px; color:#dcf5a9; }
+.scale-total strong { font-size:clamp(50px,6.8vw,110px); line-height:1; font-variant-numeric:tabular-nums; }
+.scale-formula { margin:8px 0 0; font-variant-numeric:tabular-nums; }
+#fleet { display:block; width:100%; max-height:78svh; }
+.scale-foot { display:flex; align-items:center; gap:16px; min-height:56px; border-top:1px solid #577568; font-size:13px; }
+.scale-foot small { margin-left:auto; color:#d0e0d7; }.scale-foot button { background:transparent; border:1px solid #789184; color:inherit; padding:5px 9px; border-radius:3px; cursor:pointer; }
+@media(max-width:720px) and (min-height:511px){.scale-layout {grid-template-columns:1fr; gap:16px;} .scale-copy h2{font-size:clamp(28px,7vw,43px)}.scale-copy br{display:none}.scale-kicker{margin-bottom:7px}.scale-intro{margin:8px 0;font-size:14px}.scale-total{margin:10px 0 0}.scale-total strong{font-size:42px}.scale-formula{font-size:14px}.scale-foot{gap:8px;flex-wrap:wrap;padding:7px 0;box-sizing:border-box}.scale-foot small{margin-left:0}.scale-foot button{margin-left:auto}#fleet{max-height:44svh}}
+@media(max-height:510px){.scale-copy h2{font-size:28px}.scale-kicker,.scale-total,.scale-intro{margin:5px 0}.scale-intro{font-size:13px}.scale-total strong{font-size:40px}.scale-foot{min-height:33px}}
+
+.ledger { margin-top:clamp(16px,3vh,36px); min-height:17.5em; }
+.ledger header { display:flex; align-items:baseline; justify-content:space-between; gap:6px; border-bottom:1.5px solid var(--accent); padding-bottom:6px; }
+.ledger h2,.evidence h3 { margin:0; font-size:17px; }
+.ledger header small,.evidence small { color:#526154; font-size:12px; }
+.ledger ol { padding:0; margin:0; list-style:none; counter-reset:station; }
+.ledger li { display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:baseline; padding:6px 0; border-bottom:1px solid #cbd3c7; font-size:clamp(13px,1.05vw,16px); counter-increment:station; }
+.ledger li::before { content:counter(station) '.'; color:#536556; }
+.ledger li[hidden] { display:none; }
+.ledger li[aria-current] { color:var(--accent); font-weight:700; }
+.ledger li b { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#work-sum { margin:7px 0 0; font-size:16px; font-weight:800; color:var(--accent); }
+.evidence p { margin:5px 0; font-size:14px; line-height:1.6; }
+@media(max-width:720px) and (min-height:511px){.frame{gap:6px}.map{max-height:24svh}.ledger{order:3;min-height:0;margin:0}.ledger li{padding:3px 0}.evidence{order:2}.evidence p{font-size:13px}}
+@media(max-height:650px){.chapter{margin-bottom:4px}.intro h1{font-size:clamp(24px,5vw,40px);margin-bottom:6px}.ledger{min-height:0;margin-top:8px}.ledger li{padding:2px 0}.map{max-height:22svh}.evidence p{margin:2px 0}.lead{line-height:1.45}}
+#show-sources { border:0; padding:3px; background:none; color:var(--accent); text-decoration:underline; font:inherit; cursor:pointer; }
+#sources { width:min(580px,90vw); max-height:78svh; overflow:auto; color:var(--ink); background:var(--paper); border:1px solid var(--accent); padding:20px; box-sizing:border-box; }
+#sources::backdrop { background:#16261eb3; }
+#sources header { display:flex; align-items:center; justify-content:space-between; }
+#sources h2 { margin:0; font-size:23px; }
+#sources button { cursor:pointer; padding:5px 10px; }
+#sources p,#sources li { line-height:1.65; font-size:15px; }
+#sources li { margin-bottom:9px; }
+#sources a { color:var(--accent); }
+#journey .heading { container-type:inline-size; }
+#journey h1 { font-size:clamp(22px,10cqi,44px); line-height:1.2; margin:0; }
+</style>
+<link rel="stylesheet" href="solution.css">
+<link rel="stylesheet" href="profile-lab.css">
+</head>
+<body>
+<main><section class="journey" id="journey" aria-label="一项集成的六站工时"><div class="viewport">
+<header class="mast"><span class="brand"><i aria-hidden="true">川</i>百川</span><small>企业数据集成</small></header>
+<div class="frame"><div class="intro"><div class="heading"><h1>传统二开经典工作流</h1></div>
+<section class="ledger" aria-labelledby="ledger-title">
+  <header><h2 id="ledger-title">实施工时清单</h2><small>每人日 8 小时 · <button id="show-sources" type="button">流程依据</button></small></header>
+  <ol id="work-list"></ol>
+  <p id="work-sum" hidden></p>
+</section></div>
+<svg class="map" viewBox="0 0 700 425" role="img" aria-labelledby="map-title"><title id="map-title">小林沿传统集成路线，从需求确认走到上线对账</title>
+<defs>
+<g id="brief"><path d="M-28 -26h43l13 13v39h-56z M15 -26v13h13"/><path d="M-17 -5h32m-32 10h20m-20 10h27" fill="none"/></g>
+<g id="ports"><rect x="-31" y="-22" width="62" height="44" rx="4"/><path d="M-29 -10h58 M-13 -1l-7 6 7 6 M13 -1l7 6 -7 6 M4 -2l-8 14" fill="none"/></g>
+<g id="code"><path d="M-29 -24h58v40h-58z M-35 22h70l-5 4h-60z M-12 -10l-8 8 8 8 M12 -10l8 8 -8 8 M4 -12l-8 21"/></g>
+<g id="plug"><path d="M-24 -18l10 9 -12 15 -10 -8z M-17 -13l6 -7m1 11 7 -7 M-30 3q-13 18 3 22t22 -12 M8 -10l15 10 -8 12 -15 -10z M14 -6l7 -10m1 15 7 -11 M7 8q-5 12 -13 7"/></g>
+<g id="verify"><rect x="-29" y="-19" width="37" height="44" rx="2"/><path d="M-19 -7h17m-17 10h11" fill="none"/><circle cx="12" cy="-2" r="16"/><path d="M24 10l13 13 M4 -2l6 6 11 -13" fill="none"/></g>
+<g id="rack"><rect x="-26" y="-25" width="52" height="52" rx="3"/><path d="M-24 -8h48m-48 17h48m-38 -25h12m-12 17h12m-12 16h12" fill="none"/><circle cx="15" cy="-16" r="2"/><circle cx="15" cy="1" r="2"/><circle cx="15" cy="18" r="2"/></g>
+</defs>
+<path id="road" class="track" d="M90 145 H565 C685 145 685 345 565 345 H90"/><path class="completed" id="travelled"/>
+<g id="stops"></g>
+<g id="walker" transform="translate(90 145)" stroke="#192c29" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="2" rx="19" ry="4" stroke="none" fill="#344c4133"/><g id="person"><path id="legs" d="M-7 -18l-4 16 -6 1m20 -17 5 17h7" fill="none" stroke-width="5"/><path d="M-12 -46q11 -7 19 2l6 26 -27 1z" fill="#267462"/><path d="M-8 -47l2 -7 9 2v8" fill="#f5d5ac"/><path d="M-16 -68q0 -13 16 -15t18 17l3 9 -6 1q-4 11 -15 7t-16 -19z" fill="#f5d5ac"/><path d="M-17 -65q-5 -12 2 -19t18 -4q9 -2 15 8l2 5 -21 1 -2 9 -6 -2 -3 7z" fill="#293d36"/><circle cx="11" cy="-66" r="1.8" fill="#192c29" stroke="none"/><path d="M-11 -39l-5 13 9 7" fill="none"/><path d="M8 -40l10 12 7 -4" fill="none" stroke-width="4"/><g transform="translate(17 -38) rotate(10)"><path d="M0 0h16l4 4v21H0z" fill="#fffef5"/><path d="M4 8h10m-10 5h8" fill="none" stroke-width="1.4"/></g></g></g>
+</svg>
+<section class="evidence" aria-label="本站实施记录" aria-live="polite"><h3 id="name">一个字段，要找三方确认</h3><p id="caption"></p><small id="roles"></small></section></div>
+<footer class="bottom"><small id="hint">↓　向下滚动，跟小林出发</small><div class="dots" aria-hidden="true"></div><button id="replay" type="button" hidden>回到起点 ↑</button></footer>
+</div></section>
+<section class="scale-chapter" id="scale" aria-labelledby="scale-title">
+  <div class="scale-screen">
+    <div class="scale-layout">
+      <div class="scale-copy">
+        <p class="scale-kicker">重复实施</p>
+        <h2 id="scale-title">再接一套系统，<br>这条路又要走。</h2>
+        <p class="scale-intro">CRM、ERP、业务门户，各有自己的字段和接口。每条路线代表一个独立实施的对接项目。</p>
+        <p class="scale-total"><strong id="total-days">15</strong> 人日</p>
+        <p class="scale-formula"><span id="project-count">1</span> 个项目 × <span id="unit-days">15</span> 人日</p>
+      </div>
+      <svg id="fleet" viewBox="0 0 700 510" role="img" aria-labelledby="fleet-title">
+        <title id="fleet-title">随滚动增加的独立项目，每个项目沿相同路线实施</title>
+        <defs><path id="mini-road" d="M12 34H104a14 14 0 0 1 0 28H26a14 14 0 0 0 0 28H118"/></defs>
+        <g id="routes"></g>
+      </svg>
+    </div>
+    <footer class="scale-foot"><span id="scale-hint">↓　继续滚动，增加项目</span><small>假设各项目均独立实施，每项投入相同</small><button type="button" id="pause-fleet" aria-pressed="false">暂停人物</button></footer>
+  </div>
+</section>
+<section id="profile" class="profile-story" aria-labelledby="profile-heading">
+  <div class="profile-sticky">
+    <header><h2 id="profile-heading">百川怎样学懂一个系统？</h2><p>跟着机器人观察一份样本，看它怎样把字段含义和查法写成 Profile。</p></header>
+    <div id="profile-atlas" aria-label="四种数据来源的学习过程"></div>
+    <footer><small>↓　继续滚动</small><span id="learning-note" aria-live="polite">BrowserUse 机器人进入已授权的 OA 设备台账。</span></footer>
+  </div>
+</section>
+<section class="solution" id="reuse" aria-labelledby="reuse-title">
+  <div class="solution-screen">
+    <header>
+      <h2 id="reuse-title">百川的工作流程 - 第一次接入</h2>
+      <p>A 确认需求，机器人学习系统、编排任务并验证交付，B 验收结果。</p>
+    </header>
+    <div class="stage-with-ledger"><div class="route-stage">
+    <div class="robot-map">
+      <svg viewBox="-98 -8 890 428" role="img" aria-label="A 在需求确认站，B 在结果验收站，中间由机器人执行">
+        <path id="live-road" fill="none" stroke="#91a991" stroke-width="5" stroke-linecap="round"/>
+        <g id="robot-stops"></g>
+        <g class="human" transform="translate(43 144)"><use href="#fleet-engineer" transform="scale(.8)"/><text x="-13" y="-81">A</text></g>
+        <g class="human" transform="translate(43 344)" stroke="#203e34" stroke-width="2.8" stroke-linejoin="round">
+          <path d="M-16 -36Q-24 -29 -22 -7H19Q19 -30 9 -36Z" fill="#d58d61"/><path d="M-12 -7v8h-6m25 -8v8h7" fill="none"/>
+          <path d="M-15 -53q1 -18 17 -16t16 19q-2 16 -14 16t-19 -19z" fill="#f3d5b4"/>
+          <circle cx="-14" cy="-69" r="8" fill="#304738"/><path d="M-17 -51q-6 -23 14 -24t21 14q-12 1 -17 -6z" fill="#304738"/>
+          <g fill="none"><circle cx="0" cy="-53" r="4"/><circle cx="12" cy="-53" r="4"/><path d="M4 -53h4"/></g>
+          <g transform="rotate(10)"><rect x="9" y="-34" width="19" height="28" rx="2" fill="#fffbea"/><path d="M12 -21l4 4 8 -9" fill="none"/></g><text x="-15" y="-85" stroke="none">B</text>
+        </g>
+        <g id="courier" transform="translate(90 145)" stroke="#193c33" stroke-width="3.5" stroke-linejoin="round"><ellipse cy="0" rx="22" ry="4" fill="#9bb7a7" stroke="none"/><path d="M-9 -18v16h-6 M8 -18v16h7" fill="none"/><rect x="-15" y="-33" width="30" height="20" rx="6" fill="#b3ce74"/><rect x="-21" y="-61" width="42" height="29" rx="8" fill="#e5efbb"/><path d="M0 -61v-9"/><circle cy="-72" r="4" fill="#215f50"/><rect x="-14" y="-53" width="28" height="12" rx="5" fill="#22463a"/><path d="M-8 -48h4m7 0h4" stroke="#e5efbb"/></g>
+        <g id="program-packet" visibility="hidden" aria-hidden="true"><rect x="-19" y="-12" width="38" height="24" rx="3" fill="#e8f4b9" stroke="#275e50" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13" fill="#17392e">数据</text></g>
+      </svg>
+
+    </div>
+    </div>
+    <aside class="actor-ledger"><h3>本次实施工时</h3><small>情景估算 · 人工投入 / 机器人运行时长（小时）</small><ol id="actor-entries"></ol><p id="actor-total"></p></aside></div>
+    <footer><span>↓　向下滚动</span><span id="flow-note" aria-live="polite">百川已经学会怎样识别记录和查询更新时间。</span></footer>
+  </div>
+</section>
+<section class="estuary" id="rivers" aria-labelledby="rivers-title">
+  <div class="estuary-screen">
+    <header><p>通用数据集成</p><h2 id="rivers-title">海纳百川，各有所往。</h2><p>客户资料、库存变化、审批结果，从各自的系统出发，经百川交付给使用它们的系统。</p></header>
+    <svg id="rivers-map" viewBox="0 0 720 330" role="img" aria-labelledby="river-desc"><title id="river-desc">客户系统到服务平台、库存系统到运营看板、审批系统到档案系统的三条示例数据流</title>
+      <g class="waterway"><path d="M108 62 C196 62 200 148 320 148 H402 C512 148 520 62 610 62"/><text x="10" y="68">客户系统</text><text x="622" y="68">服务平台</text></g>
+      <g class="waterway"><path d="M108 165 C200 146 215 177 320 165 H402 C490 152 539 178 610 165"/><text x="10" y="171">库存系统</text><text x="622" y="171">运营看板</text></g>
+      <g class="waterway"><path d="M108 268 C196 268 200 182 320 182 H402 C512 182 520 268 610 268"/><text x="10" y="274">审批系统</text><text x="622" y="274">档案系统</text></g>
+      <g class="river-brand"><rect x="321" y="134" width="80" height="62" rx="10"/><text x="361" y="174" text-anchor="middle">百川</text></g>
+    </svg>
+    <footer><span>示意连接</span><strong id="river-note">客户资料更新，经百川送到服务平台。</strong></footer>
+  </div>
+</section></main>
+<dialog id="sources" aria-labelledby="sources-title">
+  <header><h2 id="sources-title">流程依据与工时口径</h2><form method="dialog"><button autofocus>关闭</button></form></header>
+  <p>以下文档介绍了集成项目中常见的工作。本例将它们编排成六站。实际项目中，采集开发与目标适配可以并行，联调发现的问题也会带回开发环节。</p>
+  <ol>
+    <li><b>需求确认</b>　与业务方确认目标、范围和验收条件。<a href="https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/integrate-other-solutions-business-goals">微软集成实施指南</a></li>
+    <li><b>接口调研与方案设计</b>　明确两端系统、交换频率、数据量和集成方式。<a href="https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/integrate-other-solutions-checklist">微软集成策略清单</a></li>
+    <li><b>采集开发</b>　按源端认证方式读取数据，处理分页。<a href="https://learn.microsoft.com/en-us/azure/data-factory/connector-rest">Azure REST 连接器</a></li>
+    <li><b>字段映射与目标适配</b>　将源字段、结构和类型转换为接收方需要的格式。<a href="https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping">Azure 字段与类型映射</a></li>
+    <li><b>联调验收</b>　执行端到端测试，并由业务用户验收。<a href="https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/testing-strategy-test-types">微软实施测试指南</a></li>
+    <li><b>上线与首批对账</b>　发布到生产环境、调度作业、监控运行。本例还要求业务方核对首批回执。<a href="https://learn.microsoft.com/en-us/azure/data-factory/continuous-integration-delivery">Azure 发布指南</a>、<a href="https://docs.aws.amazon.com/glue/latest/dg/author-job-glue.html">AWS Glue 作业指南</a></li>
+  </ol>
+  <p><b>本例如何估算</b>　按一套源系统对接一套目标系统、一类记录、已有接口和一次联调返工，逐站累加各角色投入。每 8 小时折合 1 人日，范围截至首批上线。重复实施的估算假设每个项目都独立投入相同工时。</p>
+</dialog>
+<script src="journey.js"></script>
+<script src="scale.js"></script>
+<script src="solution.js"></script>
+<script src="adaptive-route.js"></script>
+<script src="profile-story.js"></script>
+</body></html>
