@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7ed"><title>百川｜技术架构</title>
+  <link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="./"><i aria-hidden="true">川</i>百川</a><nav aria-label="架构页导航"><a href="#artifacts">产物演进</a><a href="#runtime">运行架构</a></nav></header>
+<main>
+<section id="artifacts" class="story" aria-labelledby="artifact-heading"><div class="spread">
+  <header><h1 id="artifact-heading">产品能力演进</h1></header>
+  <div class="board"><div class="copy"><strong class="step-name">PageAgent 直接执行</strong><p class="reason">每次运行，Agent 都要观察页面、选择请求、解释结果。</p><p class="effect">页面和接口响应反复进入模型上下文，重复执行也会消耗 token。</p></div><figure class="diagram"><svg role="img" aria-label="产物之间的依赖与数据流"></svg><figcaption></figcaption></figure></div>
+  <footer class="controls"><span>↓ 滚动看演进</span><nav aria-label="选择产物阶段"></nav><a href="#runtime">运行架构 ↓</a></footer>
+</div></section>
+<section id="runtime" class="story dark" aria-labelledby="runtime-heading"><div class="spread">
+  <header><h2 id="runtime-heading">架构演进</h2></header>
+  <div class="board"><div class="copy"><strong class="step-name">Extension</strong><p class="reason">初期，页面操作、Agent 决策和配置管理都在 Chrome 扩展里。</p><p class="effect">接入宿主文件、运维后台和常驻任务时，这些职责逐步拆开。</p></div><figure class="diagram"><svg role="img" aria-label="本机组件及其通信关系"></svg><figcaption></figcaption></figure></div>
+  <footer class="controls"><span>↓ 滚动看分层</span><nav aria-label="选择架构阶段"></nav><a href="./">返回产品指南</a></footer>
+</div></section>
+</main></body></html>
